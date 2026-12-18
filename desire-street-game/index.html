@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desire Street | New Orleans Explorer</title>
+<meta name="description" content="Explore a stylized New Orleans neighborhood in this first-person 3D game based on public aerial imagery and mapped streets.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="game" aria-label="Three-dimensional New Orleans exploration game">
+<div id="world"></div>
+<div id="vignette"></div>
+<div id="hud">
+  <header class="location"><span class="kicker"><span class="location-dot"></span> NEW ORLEANS, LA</span><h1 id="street">Desire Street</h1><div id="address">1932 Desire St · Starting point</div></header>
+  <section class="map-card" aria-label="Neighborhood minimap">
+    <div class="map-top"><span>AERIAL MAP</span><span id="heading">N</span></div>
+    <canvas id="map" width="240" height="204"></canvas>
+    <div class="map-foot"><span><i></i> You</span><span><b></b> Discovery</span><span id="visitedCount">0/3</span></div>
+  </section>
+  <div id="crosshair"></div><div class="attribution">USGS / USDA NAIP aerial imagery · City of New Orleans GIS</div>
+  <div class="bottom">
+    <div class="stats"><div class="stat"><span>WALKED</span><strong id="distance">0 m</strong></div><div class="stat"><span>TIME OF DAY</span><strong id="timeLabel">Golden hour</strong></div></div>
+    <div class="actions"><button id="aerialButton" aria-pressed="false" title="Toggle aerial view (V)">▧ <span>Aerial</span></button><button id="dayButton" aria-label="Change time of day" title="Change time of day">☀ <span>Light</span></button><button id="homeButton" title="Return to 1932 Desire St">⌂ <span>Home</span></button><button id="pauseButton" title="Pause game">Ⅱ <span>Pause</span></button></div>
+  </div>
+  <div id="notification" role="status"></div>
+  <div id="touchControls"><div id="joystick"><div id="thumb"></div></div><button id="touchRun">RUN</button></div>
+</div>
+<section id="intro" class="overlay">
+  <div class="intro-panel"><div class="eyebrow">A NEW ORLEANS WALK</div><div class="hero-title">Desire<br>Street<span>.</span></div>
+  <p class="intro-text">Take a stroll through the neighborhood. Start at <strong>1932 Desire Street</strong> and explore the real street layout of the Ninth Ward.</p>
+  <button id="play" class="primary">Start exploring <span>↗</span></button>
+  <div class="control-summary"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</span><span><kbd>⇧</kbd> Run</span><span>Mouse · Look</span></div>
+  <div class="footnote">Aerial imagery: USGS / USDA NAIP · street and footprint data: City of New Orleans. Building façades and heights are approximate.</div></div>
+</section>
+<section id="pause" class="overlay hidden"><div class="pause-panel"><div class="eyebrow">DESIRE STREET</div><h2>Taking a break.</h2><p>Keep exploring whenever you're ready.</p><button id="resume" class="primary">Resume walk</button><button id="restart" class="secondary">Return to 1932 Desire St</button><p class="footnote">WASD · walk &nbsp; Shift · run &nbsp; Mouse or arrows · look<br>On touchscreens, use the joystick and drag to look.</p></div></section>
+<div id="error" class="hidden" role="alert"></div>
+</main>
+<script type="module" src="./game.js"></script>
+</body></html>
